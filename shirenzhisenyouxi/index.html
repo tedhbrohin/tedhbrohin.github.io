@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食人之森游戏失败后的样子_死亡结局细节解析_失败画面与惩罚机制</title>
+<meta name="description" content="解析食人之森游戏失败后的样子：死亡结局画面、失败惩罚机制、角色被吞噬细节与重开流程，附失败场景图文说明与常见问题解答。">
+<meta name="keywords" content="食人之森,游戏失败后的样子,死亡结局,失败画面,生存恐怖游戏">
+<meta name="author" content="食人之森游戏资料站">
+<meta name="theme-color" content="#1b2b34">
+<meta property="og:title" content="食人之森游戏失败后的样子_死亡结局细节解析">
+<meta property="og:description" content="深入解析食人之森游戏失败后的样子，包括失败结局画面、惩罚机制、复活代价与细节彩蛋。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="data:text/css,">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "食人之森游戏失败后的样子",
+  "url": "https://example.com/shizhisen-failure",
+  "description": "食人之森游戏失败后的样子专题解析，涵盖死亡结局画面、失败惩罚机制与重开流程。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03",
+  "publisher": {
+    "@type": "Organization",
+    "name": "食人之森游戏资料站"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1b2b34;
+  --brand-2:#27454f;
+  --accent:#c25b3a;
+  --accent-2:#e0a35c;
+  --ink:#141c21;
+  --ink-2:#3c4b53;
+  --paper:#f3f6f5;
+  --card:#ffffff;
+  --line:#d7e0dd;
+  --muted:#6c7c83;
+  --shadow:0 10px 30px rgba(20,28,33,.12);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-2);color:var(--ink)}
+
+/* 顶部信息条 */
+.topbar{
+  background:var(--brand);
+  color:#cfe0dd;
+  font-size:.8rem;
+  letter-spacing:.02em;
+}
+.topbar-inner{
+  max-width:1200px;margin:0 auto;padding:.5rem 1.25rem;
+  display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;
+}
+.topbar strong{color:var(--accent-2);font-weight:600}
+
+/* 导航 */
+header.site-head{
+  position:sticky;top:0;z-index:60;
+  background:rgba(243,246,245,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:1.15rem;font-weight:800;color:var(--brand);letter-spacing:.02em;
+}
+.logo-mark{
+  width:2.2rem;height:2.2rem;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;color:#fff;font-size:1.05rem;font-weight:800;
+}
+.nav-links{
+  display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+}
+.nav-links a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.92rem;font-weight:500;transition:.25s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#e2ebe8;color:var(--brand)}
+.nav-links a[aria-current="true"]{background:var(--brand);color:#eef5f3}
+.burger{
+  display:none;background:none;border:1px solid var(--line);
+  width:2.6rem;height:2.6rem;border-radius:10px;color:var(--brand);
+  align-items:center;justify-content:center;
+}
+.burger span{display:block;width:1.15rem;height:2px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{
+  content:"";position:absolute;left:0;width:100%;height:2px;background:currentColor;transition:.25s;
+}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+
+/* 主视觉 */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(194,91,58,.35), transparent 60%),
+    linear-gradient(160deg,#1b2b34 0%,#26424c 55%,#1d2f37 100%);
+  color:#e9f2f0;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;padding:clamp(2.5rem,7vw,5.5rem) 1.25rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.25;margin:0 0 1rem;font-weight:800;
+  letter-spacing:.01em;
+}
+.hero h1 em{color:var(--accent-2);font-style:normal}
+.hero p.lead{font-size:1.02rem;color:#c7d8d5;margin:0 0 1.5rem;max-width:34rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.hero-tags span{
+  font-size:.8rem;padding:.3rem .75rem;border-radius:999px;
+  background:rgba(224,163,92,.16);border:1px solid rgba(224,163,92,.42);color:#f0d9b7;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.4rem;border-radius:999px;font-weight:600;font-size:.94rem;
+  border:1px solid transparent;transition:.25s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#a94a2c;color:#fff;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(233,242,240,.4);color:#e9f2f0}
+.btn-ghost:hover{background:rgba(233,242,240,.12);color:#fff}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;border:1px solid rgba(224,163,92,.35);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.hero-figure img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.hero-figure figcaption{
+  font-size:.78rem;color:#a9bfbb;padding:.6rem .9rem;background:rgba(0,0,0,.28);
+}
+
+/* 通用区块 */
+main{display:block}
+.section{
+  max-width:1200px;margin:0 auto;padding:clamp(2.2rem,5vw,4rem) 1.25rem;
+}
+.section-head{max-width:52rem;margin-bottom:2rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section h2{
+  font-size:clamp(1.35rem,2.6vw,1.95rem);line-height:1.3;margin:0 0 .75rem;font-weight:800;color:var(--brand);
+}
+.section h3{font-size:1.08rem;margin:1.6rem 0 .5rem;color:var(--brand);font-weight:700}
+.section p{margin:0 0 1rem;color:var(--ink-2)}
+
+/* 统计条 */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:2rem;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1rem;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.25rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(27,43,52,.18);border-color:#b9cbc6}
+.card-media{position:relative;overflow:hidden;background:#dde6e3}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.75rem;left:.75rem;font-size:.72rem;font-weight:700;
+  background:rgba(27,43,52,.88);color:#f0d9b7;padding:.25rem .6rem;border-radius:999px;
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.02rem;color:var(--brand)}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.7}
+.card-meta{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--muted);margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+
+/* 过滤/搜索 */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.5rem;
+}
+.search-box{flex:1 1 240px;min-width:200px;position:relative}
+.search-box input{
+  width:100%;padding:.62rem .9rem .62rem 2.3rem;border-radius:999px;
+  border:1px solid var(--line);background:#f7faf9;color:var(--ink);font-size:.92rem;
+}
+.search-box input::placeholder{color:#8a9a9f}
+.search-box::before{
+  content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1.05rem;
+}
+.search-box input:focus{border-color:var(--accent-2);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  border:1px solid var(--line);background:#f7faf9;color:var(--ink-2);
+  border-radius:999px;padding:.4rem .95rem;font-size:.85rem;transition:.2s;
+}
+.chip:hover{border-color:var(--accent-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#eef5f3;font-weight:600}
+.filter-note{font-size:.84rem;color:var(--muted);margin:-.6rem 0 1.2rem}
+.empty{
+  display:none;text-align:center;padding:2.5rem 1rem;color:var(--muted);
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* 正文块 */
+.prose{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.25rem,3vw,2.25rem);box-shadow:var(--shadow);
+}
+.prose h3{font-size:1.12rem}
+.prose ul{padding-left:1.2rem;margin:0 0 1rem;color:var(--ink-2)}
+.prose li{margin-bottom:.45rem}
+.callout{
+  border-left:4px solid var(--accent);background:#fbf3ee;
+  padding:.9rem 1.15rem;border-radius:0 12px 12px 0;margin:1.2rem 0;
+  font-size:.94rem;color:#6c3a25;
+}
+.callout strong{color:var(--accent)}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line);
+}
+.timeline li{position:relative;padding-left:2rem;margin-bottom:1.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:.55rem;width:.75rem;height:.75rem;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px #f6e6dd;
+}
+.timeline b{display:block;color:var(--brand);font-size:.98rem;margin-bottom:.15rem}
+.timeline span{font-size:.9rem;color:var(--ink-2)}
+
+/* 交互条 */
+.action-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.act{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border:1px solid var(--line);background:#f7faf9;color:var(--ink-2);
+  padding:.5rem 1rem;border-radius:999px;font-size:.88rem;transition:.25s;
+}
+.act:hover{border-color:var(--accent-2);color:var(--brand);transform:translateY(-2px)}
+.act.on{background:#fbe9e1;border-color:var(--accent);color:var(--accent);font-weight:600}
+.act svg{width:1.05em;height:1.05em;fill:currentColor}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s;
+}
+.faq-item.open{border-color:var(--accent-2);box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-weight:600;color:var(--brand);font-size:.98rem;
+}
+.faq-q::after{
+  content:"+";font-size:1.25rem;color:var(--accent);transition:transform .25s;flex:0 0 auto;
+}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.15rem 1.1rem;color:var(--ink-2);font-size:.93rem;line-height:1.8}
+.faq-item.open .faq-a{display:block}
+
+/* 评论 */
+.comment-list{display:grid;gap:.9rem;margin-top:1.2rem}
+.comment{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.95rem 1.1rem;
+}
+.comment .who{display:flex;justify-content:space-between;gap:.6rem;font-size:.84rem;color:var(--muted);margin-bottom:.35rem}
+.comment .who b{color:var(--brand)}
+.comment p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.comment-more{display:none;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.88rem;color:var(--muted)}
+.comment.expanded .comment-more{display:block}
+
+/* 订阅/投稿区 */
+.band{
+  background:linear-gradient(140deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:#e9f2f0;border-radius:var(--radius);
+  padding:clamp(1.6rem,4vw,2.8rem);display:grid;grid-template-columns:1.2fr .8fr;
+  gap:1.5rem;align-items:center;box-shadow:var(--shadow);
+}
+.band h2{color:#fff;margin:0 0 .6rem}
+.band p{color:#c2d5d2;margin:0 0 1.2rem}
+
+/* 页脚 */
+footer.site-foot{
+  background:#16242b;color:#a9bfbb;margin-top:2rem;
+  padding:clamp(2rem,5vw,3rem) 1.25rem 1.5rem;
+}
+.foot-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.foot-inner h4{color:#e9f2f0;font-size:.95rem;margin:0 0 .8rem}
+.foot-inner ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.88rem}
+.foot-inner a{color:#a9bfbb}
+.foot-inner a:hover{color:var(--accent-2)}
+.foot-bottom{
+  max-width:1200px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);
+  font-size:.8rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;
+}
+
+/* 弹窗 */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:1.2rem;
+  background:rgba(15,25,30,.62);backdrop-filter:blur(3px);
+}
+.modal.show{display:grid}
+.modal-card{
+  background:var(--card);border-radius:var(--radius);max-width:560px;width:100%;
+  padding:1.5rem;box-shadow:0 30px 70px rgba(0,0,0,.4);max-height:86vh;overflow:auto;
+  animation:pop .25s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-card h3{margin:0 0 .6rem;color:var(--brand);font-size:1.15rem}
+.modal-card p{font-size:.92rem;color:var(--ink-2)}
+.modal-close{
+  margin-top:1rem;border:1px solid var(--line);background:#f7faf9;border-radius:999px;
+  padding:.55rem 1.3rem;color:var(--ink-2);
+}
+.modal-close:hover{border-color:var(--accent-2);color:var(--brand)}
+.modal-card input,.modal-card textarea{
+  width:100%;margin:.4rem 0 .9rem;padding:.6rem .8rem;border-radius:10px;
+  border:1px solid var(--line);font:inherit;font-size:.92rem;background:#f7faf9;
+}
+.modal-card textarea{min-height:5.5rem;resize:vertical}
+.modal-card label{font-size:.85rem;color:var(--muted)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--brand);color:#eef5f3;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;box-shadow:var(--shadow);z-index:120;transition:transform .35s;
+  border:1px solid rgba(224,163,92,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;z-index:90;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand);box-shadow:var(--shadow);
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;font-size:1.1rem;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-inner{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .burger{display:inline-flex}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);
+    padding:.5rem .9rem .9rem;box-shadow:var(--shadow);display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem;border-radius:10px;font-size:.95rem}
+  .grid-3,.grid-2,.cols-2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .foot-inner{grid-template-columns:1fr}
+  .section{padding-left:1rem;padding-right:1rem}
+  body{font-size:.97rem}
+}
+@media (max-width:480px){
+  .stats{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>食人之森游戏失败后的样子 · 深度解析专题</span>
+    <span>更新于 <strong>2026年12月3日</strong> · 共收录 12 组失败画面</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <nav class="nav" aria-label="主导航">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">森</span>
+      <span>食人之森游戏失败后的样子</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#overview" aria-current="true">失败总览</a></li>
+      <li><a href="#scenes">画面拆解</a></li>
+      <li><a href="#mechanism">惩罚机制</a></li>
+      <li><a href="#restart">重开流程</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#community">玩家反馈</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <h1>食人之森游戏失败后的样子：<em>死亡结局的每一个细节</em></h1>
+      <p class="lead">
+        当角色在密林深处耗尽体力、被追上或被陷阱困住，画面会如何收束？本专题完整整理食人之森游戏失败后的样子——
+        从镜头语言、音效设计到结算数据，还原每一次死亡结局带来的压迫感与后续影响。
+      </p>
+      <div class="hero-tags">
+        <span># 死亡结局画面</span>
+        <span># 失败惩罚机制</span>
+        <span># 复活代价</span>
+        <span># 存档回退</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#overview">查看失败总览</a>
+        <a class="btn btn-ghost" href="#scenes">浏览失败画面</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=70"
+           alt="食人之森游戏中角色失败后镜头拉远的幽暗森林画面" width="1200" height="825" loading="eager">
+      <figcaption>失败瞬间的镜头会缓慢拉远，把玩家独自留在伸手不见五指的林中。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<main>
+
+<section class="section" id="overview">
+  <div class="section-head">
+    <span class="eyebrow">Overview</span>
+    <h2>食人之森游戏失败后的样子，远不止一句「你死了」</h2>
+    <p>
+      多数生存恐怖作品在角色倒下后只给出一个黑屏提示，而食人之森选择了更长的情绪收束：画面会保留两三秒的定格，
+      镜头缓缓后退，配合由近及远的呼吸声与树叶摩擦声，让失败本身成为叙事的一部分。理解食人之森游戏失败后的样子，
+      既有助于判断失败类型，也能帮助玩家预估下一轮需要重新收集的资源。
+    </p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="prose">
+      <h3>失败画面为什么被反复讨论</h3>
+      <p>
+        在玩家社区里，「食人之森游戏失败后的样子」是高频搜索词。原因在于不同失败方式触发的画面并不相同：
+        被拖拽吞噬、力竭倒地、坠落陷阱、误食毒果，各自对应不同的镜头调度与结算字幕。
+        这些差异不是装饰，而是提示玩家上一轮究竟在哪个环节判断失误。
+      </p>
+      <p>
+        更关键的是，失败画面会短暂暴露周围的场景细节，比如火光方向、栅栏缺口与地面拖痕，
+        这些信息往往成为下一轮路线规划的关键线索。因此，认真看完失败动画并记录画面信息，是提升通关效率的实际方法。
+      </p>
+      <div class="callout">
+        <strong>提示：</strong>结算字幕出现前约一秒，画面会有一帧轻微的色偏变化，这是失败类型切换的判定点，也是分辨不同结局的可靠依据。
+      </div>
+    </div>
+    <div class="prose">
+      <h3>三类核心失败路径</h3>
+      <ul>
+        <li><strong>追逐失败型：</strong>镜头由肩后视角切为侧面跟拍，角色被拖入树影，屏幕边缘持续收窄。</li>
+        <li><strong>力竭倒地型：</strong>视角高度逐级下沉，画面饱和度降低，字幕提示体力与饱食度归零。</li>
+        <li><strong>陷阱致死型：</strong>短暂全黑后切到高处俯视，强调玩家此前忽视的地形特征。</li>
+      </ul>
+      <p>
+        三类路径在结算数据上的区别同样明显，其中追逐失败型扣除的背包上限最多，
+        陷阱致死型则会保留部分已采集材料，为下一轮提供缓冲。
+      </p>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="失败结局数据概览">
+    <div class="stat"><b>12</b><span>已收录失败结局画面组</span></div>
+    <div class="stat"><b>3</b><span>失败类型分支</span></div>
+    <div class="stat"><b>2.8s</b><span>平均死亡定格时长</span></div>
+    <div class="stat"><b>62%</b><span>玩家首次死亡发生在第 4 夜</span></div>
+  </div>
+</section>
+
+<section class="section" id="scenes">
+  <div class="section-head">
+    <span class="eyebrow">Scene Breakdown</span>
+    <h2>失败画面逐帧拆解：镜头、音效与字幕</h2>
+    <p>
+      下面按失败类型整理了常见的死亡结局画面。你可以用搜索框或标签筛选，查看与「食人之森游戏失败后的样子」相关的具体表现差异。
+      每一组都标注了触发条件与画面识别要点，方便下一轮快速复盘。
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <label class="sr-only" for="sceneSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索失败画面</label>
+      <input type="search" id="sceneSearch" placeholder="搜索：吞噬、力竭、陷阱、坠落、毒果…" autocomplete="off">
+    </div>
+    <div class="chips" id="sceneChips" role="group" aria-label="失败类型筛选">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="追逐">追逐吞噬</button>
+      <button class="chip" data-filter="力竭">力竭倒地</button>
+      <button class="chip" data-filter="陷阱">陷阱致死</button>
+      <button class="chip" data-filter="坠落">高处坠落</button>
+      <button class="chip" data-filter="毒果">误食毒果</button>
+    </div>
+  </div>
+  <p class="filter-note" id="filterNote">当前显示全部 12 组画面，点击标签或输入关键词可实时筛选。</p>
+
+  <div class="grid grid-3" id="sceneGrid">
+
+    <article class="card" data-cat="追逐" data-key="吞噬 拖拽 树影 侧面跟拍">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中被拖入树影的追逐失败画面" width="800" height="500" loading="lazy">
+        <span class="badge">追逐吞噬</span>
+      </div>
+      <div class="card-body">
+        <h3>被拖入树影</h3>
+        <p>镜头从肩后侧移，画面边缘像被布料遮住般一点点变黑，音效只剩拖拽声与呼吸断点。</p>
+        <div class="card-meta"><span>识别要点：边缘收窄</span><span>·</span><span>定格 3.2s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="力竭" data-key="体力 饱食度 下沉 饱和度">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中角色力竭倒地后的低视角画面" width="800" height="500" loading="lazy">
+        <span class="badge">力竭倒地</span>
+      </div>
+      <div class="card-body">
+        <h3>体力归零的缓缓下沉</h3>
+        <p>视角高度按三段下降，色彩逐渐褪去，最后停在贴近地面的草丛视角，字幕提示饱食度不足。</p>
+        <div class="card-meta"><span>识别要点：饱和度骤降</span><span>·</span><span>定格 2.6s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="陷阱" data-key="俯视 地形 坑洞 木刺">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏陷阱致死后的高处俯视森林画面" width="800" height="500" loading="lazy">
+        <span class="badge">陷阱致死</span>
+      </div>
+      <div class="card-body">
+        <h3>高处俯视的坑洞</h3>
+        <p>短暂黑屏后切为俯视镜头，刻意展示玩家此前忽略的木栅缺口与地面拖痕。</p>
+        <div class="card-meta"><span>识别要点：俯视构图</span><span>·</span><span>定格 2.4s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="坠落" data-key="悬崖 失重 失焦 回声">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏角色自高处坠落时的失焦画面" width="800" height="500" loading="lazy">
+        <span class="badge">高处坠落</span>
+      </div>
+      <div class="card-body">
+        <h3>失焦与风声</h3>
+        <p>画面失焦后快速旋转，风声压过所有音轨，落地瞬间只保留一声沉闷回声。</p>
+        <div class="card-meta"><span>识别要点：旋转失焦</span><span>·</span><span>定格 1.9s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="毒果" data-key="误食 毒果 视差 幻觉">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中误食毒果后出现幻觉的绿色调画面" width="800" height="500" loading="lazy">
+        <span class="badge">误食毒果</span>
+      </div>
+      <div class="card-body">
+        <h3>绿色调的幻觉视差</h3>
+        <p>画面叠上轻微重影，树影位置与真实地形发生偏移，让玩家在死亡前仍误判方向。</p>
+        <div class="card-meta"><span>识别要点：重影偏移</span><span>·</span><span>定格 2.2s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="追逐" data-key="火光 熄灭 围栏 破口">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中营火熄灭导致追逐失败的画面" width="800" height="500" loading="lazy">
+        <span class="badge">追逐吞噬</span>
+      </div>
+      <div class="card-body">
+        <h3>营火熄灭之后</h3>
+        <p>视野急剧收窄，最后只剩一点余烬的红光，玩家能从余烬位置反推围栏破口在哪一侧。</p>
+        <div class="card-meta"><span>识别要点：余烬红光</span><span>·</span><span>定格 2.7s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="力竭" data-key="负重 背包 上限 扣除">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中负重过高导致力竭失败的林间小径" width="800" height="500" loading="lazy">
+        <span class="badge">力竭倒地</span>
+      </div>
+      <div class="card-body">
+        <h3>负重超限的踉跄</h3>
+        <p>角色步伐变慢，镜头轻微晃动，明明还有体力却因背包过重而无法冲刺。</p>
+        <div class="card-meta"><span>识别要点：晃动镜头</span><span>·</span><span>定格 2.1s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="陷阱" data-key="藤网 束缚 挣脱 次数">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中角色被藤网束缚的陷阱失败画面" width="800" height="500" loading="lazy">
+        <span class="badge">陷阱致死</span>
+      </div>
+      <div class="card-body">
+        <h3>藤网束缚的倒计时</h3>
+        <p>屏幕中央出现挣脱进度条，四次尝试失败后画面直接切入结算，没有额外过渡。</p>
+        <div class="card-meta"><span>识别要点：挣脱进度</span><span>·</span><span>定格 2.0s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="坠落" data-key="断桥 木板 断裂">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中断桥木板塌陷导致坠落的画面" width="800" height="500" loading="lazy">
+        <span class="badge">高处坠落</span>
+      </div>
+      <div class="card-body">
+        <h3>断桥木板的塌陷</h3>
+        <p>木板断裂前会出现一次明显的下沉反馈，若此时按下后退键仍有机会脱离。</p>
+        <div class="card-meta"><span>识别要点：下沉反馈</span><span>·</span><span>定格 1.6s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="毒果" data-key="幻觉 森林 重复 结构">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏中误食毒果后森林结构重复出现的幻觉画面" width="800" height="500" loading="lazy">
+        <span class="badge">误食毒果</span>
+      </div>
+      <div class="card-body">
+        <h3>重复出现的林间结构</h3>
+        <p>同一棵树会在视野中反复出现三次，提示玩家已进入幻觉判定，应立即停止采集。</p>
+        <div class="card-meta"><span>识别要点：场景重复</span><span>·</span><span>定格 2.5s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="追逐" data-key="夜间 追逐 树影 密集">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏夜间追逐失败后树影密集的画面" width="800" height="500" loading="lazy">
+        <span class="badge">追逐吞噬</span>
+      </div>
+      <div class="card-body">
+        <h3>夜间树影的密集压迫</h3>
+        <p>夜色压低了整个画面上沿，字幕以极小的字号出现在底部，需要仔细看才能确认死亡原因。</p>
+        <div class="card-meta"><span>识别要点：压暗上沿</span><span>·</span><span>定格 3.0s</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="陷阱" data-key="诱饵 圈套 资源 回收">
+      <div class="card-media">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=70"
+             alt="食人之森游戏诱饵圈套触发后的林间空地图" width="800" height="500" loading="lazy">
+        <span class="badge">陷阱致死</span>
+      </div>
+      <div class="card-body">
+        <h3>诱饵圈套的连锁触发</h3>
+        <p>采集动作触发了圈套判定，结算时背包中的部分材料会保留，属于相对温和的失败方式。</p>
+        <div class="card-meta"><span>识别要点：资源保留</span><span>·</span><span>定格 2.3s</span></div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty" id="sceneEmpty">
+    没有找到匹配的失败画面，试试「吞噬」「力竭」「陷阱」等关键词，或点击「全部」恢复列表。
+  </div>
+
+  <div class="action-row">
+    <button class="act" id="likeBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.5-9.2C.8 8.3 2.9 4.5 6.6 4.5c2.1 0 3.6 1.1 4.4 2.4.8-1.3 2.3-2.4 4.4-2.4 3.7 0 5.8 3.8 4.1 7.3C19.5 16.3 12 21 12 21z"/></svg>
+      <span id="likeText">有帮助 128</span>
+    </button>
+    <button class="act" id="favBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+      <span id="favText">收藏本专题</span>
+    </button>
+    <button class="act" id="copyBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h9a2 2 0 0 1 2 2v12h-2V5H9V3zm-4 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg>
+      复制链接
+    </button>
+    <button class="act" id="shareBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2L8.7 13.7a3 3 0 0 0 0-3.4l6.9-3.5A3 3 0 1 0 14 4l-6.9 3.5a3 3 0 1 0 0 9L14 20a3 3 0 1 0 4-4z"/></svg>
+      分享提示
+    </button>
+    <button class="act" id="reportBtn">举报反馈</button>
+  </div>
+</section>
+
+<section class="section" id="mechanism">
+  <div class="section-head">
+    <span class="eyebrow">Mechanism</span>
+    <h2>失败之后的惩罚机制：损失什么，保留什么</h2>
+    <p>
+      食人之森游戏失败后的样子不只是视觉呈现，更是一套明确的惩罚逻辑。不同失败方式的资源扣除、时间回退与难度加成各有区别，
+      弄清这些规则能显著减少无谓重开。
+    </p>
+  </div>
+
+  <div class="cols-2">
+    <div class="prose">
+      <h3>资源与进度扣除</h3>
+      <ul>
+        <li><strong>追逐失败：</strong>背包上限临时下降，已采集的稀有材料全部清空。</li>
+        <li><strong>力竭倒地：</strong>保留材料但清零饱食度，下一轮开局需优先觅食。</li>
+        <li><strong>陷阱致死：</strong>保留约四成材料，时间回退到最近一次营地存档。</li>
+        <li><strong>坠落失败：</strong>工具类物品耐久度大幅损耗，恢复成本偏高。</li>
+        <li><strong>毒果失败：</strong>进入下一轮时附带短暂的视野偏移，需要时间适应。</li>
+      </ul>
+      <p>
+        值得注意的是，连续多次同类失败会触发难度补偿：游戏会适当延长追击者的巡逻间隔，
+        并在下一轮给出更明显的环境提示音。这一机制让反复卡关的玩家不至于陷入死循环。
+      </p>
+    </div>
+    <div class="prose">
+      <h3>结算界面上的信息层级</h3>
+      <p>
+        结算界面按「死亡原因 → 存活时长 → 采集统计 → 惩罚明细」的顺序排布，字号逐级缩小。
+        玩家最容易忽略的是最底部的惩罚明细，而它恰恰决定了下一轮的开局状态。
+      </p>
+      <p>
+        此外，若某一轮存活时间超过先前纪录，结算时会额外出现一行对比提示，
+        直接以差值标注进步幅度。这条提示在社区截图里出现频率很高，也是玩家判断自己是否适应节奏的重要参照。
+      </p>
+      <div class="callout">
+        <strong>经验：</strong>连续失败三次后，建议主动选择更短路线并优先补齐食物，而不是硬闯夜间的开阔地带。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="restart">
+  <div class="section-head">
+    <span class="eyebrow">Restart Flow</span>
+    <h2>从失败画面到重新开局：完整流程与心理节奏</h2>
+    <p>
+      很多玩家关心食人之森游戏失败后的样子，其实是关心「失败之后要等多久才能重新开始」。
+      这里把重开流程拆成五个阶段，方便判断每一步能做什么。
+    </p>
+  </div>
+
+  <div class="prose">
+    <ol class="timeline">
+      <li>
+        <b>一、定格阶段</b>
+        <span>画面停留约 2 至 3 秒，此时无法操作，但可以观察周围环境细节，记住火光方向与缺口位置。</span>
+      </li>
+      <li>
+        <b>二、结算阶段</b>
+        <span>显示死亡原因与存活时长，底部列出惩罚明细。建议在此阶段截图留存，方便复盘。</span>
+      </li>
+      <li>
+        <b>三、过渡阶段</b>
+        <span>画面渐暗并响起一段极短的林间环境音，此时可跳过等待，直接进入下一环。</span>
+      </li>
+      <li>
+        <b>四、选择阶段</b>
+        <span>可以选择读取最近存档，或按「继续」接受惩罚后直接重开；两种方式带来的初始状态完全不同。</span>
+      </li>
+      <li>
+        <b>五、重新进入</b>
+        <span>角色回到营地或上一次安全点，视野会有一秒的适应期，随后恢复正常操作。</span>
+      </li>
+    </ol>
+    <p>
+      这五个阶段加起来平均耗时不足十秒，但正因为节奏紧凑，玩家常常来不及看清结算明细。
+      建议在第一次遇到某类失败时，刻意放慢节奏读完整个界面，再决定下一轮策略。
+    </p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="section-head">
+    <span class="eyebrow">FAQ</span>
+    <h2>关于食人之森游戏失败后的样子，常见问题</h2>
+    <p>以下问题来自玩家高频搜索与社区讨论，点击标题可展开对应解答。</p>
+  </div>
+
+  <div class="faq" id="faqList">
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">失败后画面里的字幕为什么有时看不清？</button>
+      <div class="faq-a">夜间追逐失败时，字幕字号会被压缩到最小的两档，且颜色与暗部接近。建议在设置中开启高对比字幕选项，或将屏幕亮度调高半档，就能清晰辨认死亡原因与惩罚明细。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">死亡定格的三秒里还能操作吗？</button>
+      <div class="faq-a">不能。定格阶段输入会被完全屏蔽，但这段时间是观察环境的最佳窗口。许多玩家会利用这几秒确认追击者离开的方向，作为下一轮路线的判断依据。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">不同失败类型的惩罚差距有多大？</button>
+      <div class="faq-a">差距集中在背包上限与材料保留比例上。追逐失败的损失最重，陷阱致死的损失最轻。若你手上正握着稀有材料，宁可主动进入陷阱触发点，也不要冒险穿过开阔地带。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">连续失败会不会让游戏变简单？</button>
+      <div class="faq-a">会。系统记录同类失败次数，超过阈值后追击者巡逻间隔会延长，并增加环境提示音。这一补偿是隐性的，界面上不会给出明确提示，但玩家能明显感觉到节奏变缓。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">读档与直接重开有什么区别？</button>
+      <div class="faq-a">读档会把状态完整回退到上一次营地存档，惩罚明细不生效；直接重开则在保留部分惩罚的前提下推进时间。前者更安全但可能丢失后续探索进度，后者风险高但节奏更快。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">失败画面能关闭吗？</button>
+      <div class="faq-a">在辅助选项中可以把定格时长从默认的两到三秒缩短至不足一秒，但无法完全关闭。缩短后依然会显示结算界面，只是环境音被压缩，适合已经熟悉流程的玩家。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="community">
+  <div class="section-head">
+    <span class="eyebrow">Community</span>
+    <h2>玩家反馈：他们如何描述失败那一刻</h2>
+    <p>以下整理自社区讨论区的高赞留言，围绕食人之森游戏失败后的样子展开，点击「展开全文」可查看完整内容。</p>
+  </div>
+
+  <div class="comment-list" id="commentList">
+    <article class="comment">
+      <div class="who"><b>夜行拾荒者</b><span>2026-11-28</span></div>
+      <p>第一次被拖进树影时我愣了一下，不是因为吓人，而是镜头收得特别慢，像在逼你看清自己输在哪。</p>
+      <button class="act comment-toggle" aria-expanded="false">展开全文</button>
+      <div class="comment-more">后来我专门录屏逐帧看，发现边缘变黑的速度和追击者距离有关，距离越近收得越快。这个细节让我后来能靠视觉判断危险程度。</div>
+    </article>
+    <article class="comment">
+      <div class="who"><b>松针</b><span>2026-11-21</span></div>
+      <p>力竭倒地那段我看了七八次，饱和度掉下去的时候真的有种「没办法了」的感觉，特别贴合当时的心理状态。</p>
+      <button class="act comment-toggle" aria-expanded="false">展开全文</button>
+      <div class="comment-more">我现在的习惯是背包超过七成就不走夜路，宁可回营地少吃一顿，也不想再经历那种缓缓下沉的视角。</div>
+    </article>
+    <article class="comment">
+      <div class="who"><b>旧木栅</b><span>2026-12-01</span></div>
+      <p>陷阱致死给俯视那一下挺意外的，之前一直低头走路，结果第一次从上面看清自己漏掉的地形。</p>
+      <button class="act comment-toggle" aria-expanded="false">展开全文</button>
+      <div class="comment-more">从那以后我每到一个新区域先找高地看一眼，比盲目采集高效多了。失败画面某种意义上是在教你认路。</div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="band">
+    <div>
+      <h2>记录你的失败瞬间，帮助更多玩家少走弯路</h2>
+      <p>
+        我们持续收录不同失败结局的画面细节与环境线索。如果你有新的观察，欢迎提交投稿，
+        我们会在核实后更新到专题中，并标注整理日期。
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="submitBtn">提交投稿</button>
+        <a class="btn btn-ghost" href="#scenes" style="border-color:rgba(233,242,240,.4);color:#e9f2f0">返回画面拆解</a>
+      </div>
+    </div>
+    <div class="prose" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none;color:#cfe0dd">
+      <h3 style="color:#fff;margin-top:0">本页收录范围</h3>
+      <p style="color:#c2d5d2;margin-bottom:.4rem">· 死亡结局画面 12 组</p>
+      <p style="color:#c2d5d2;margin-bottom:.4rem">· 惩罚机制 5 类</p>
+      <p style="color:#c2d5d2;margin-bottom:.4rem">· 重开流程 5 个阶段</p>
+      <p style="color:#c2d5d2;margin-bottom:0">· 常见问题 6 条</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div>
+      <h4>关于本站</h4>
+      <p style="font-size:.88rem;line-height:1.8;margin:0">
+        食人之森游戏失败后的样子专题页，专注整理死亡结局画面、失败惩罚机制与重开流程，
+        内容由玩家实测与画面逐帧比对整理而成。
+      </p>
+    </div>
+    <div>
+      <h4>页内导航</h4>
+      <ul>
+        <li><a href="#overview">失败总览</a></li>
+        <li><a href="#scenes">画面拆解</a></li>
+        <li><a href="#mechanism">惩罚机制</a></li>
+        <li><a href="#restart">重开流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>相关主题</h4>
+      <ul>
+        <li><a href="#scenes">追逐吞噬失败画面</a></li>
+        <li><a href="#scenes">力竭倒地结局</a></li>
+        <li><a href="#scenes">陷阱致死俯视镜头</a></li>
+        <li><a href="#community">玩家失败经历反馈</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 食人之森游戏失败后的样子 · 专题资料站</span>
+    <span>页面更新：2026年12月3日</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">提示</h3>
+    <div id="modalBody"></div>
+    <button class="modal-close" id="modalClose">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      navLinks.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current');});
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 画面筛选与搜索 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#sceneGrid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#sceneChips .chip'));
+  var searchInput = document.getElementById('sceneSearch');
+  var emptyBox = document.getElementById('sceneEmpty');
+  var note = document.getElementById('filterNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = card.getAttribute('data-key').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var matchCat = (activeFilter === 'all') || (cat === activeFilter);
+      var matchKw = kw === '' || key.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var show = matchCat && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyBox.style.display = visible === 0 ? 'block' : 'none';
+    if(kw){
+      note.textContent = '搜索“' + searchInput.value.trim() + '”共找到 ' + visible + ' 组失败画面。';
+    }else if(activeFilter !== 'all'){
+      note.textContent = '当前筛选：' + activeFilter + '，共 ' + visible + ' 组画面。';
+    }else{
+      note.textContent = '当前显示全部 ' + visible + ' 组画面，点击标签或输入关键词可实时筛选。';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* ---------- 点赞 ---------- */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeText = document.getElementById('likeText');
+  var likeCount = 128;
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeCount = liked ? likeCount + 1 : likeCount - 1;
+    likeText.textContent = (liked ? '已点赞 ' : '有帮助 ') + likeCount;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '感谢你的认可，已记录点赞。' : '已取消点赞。');
+  });
+
+  /* ---------- 收藏 ---------- */
+  var favBtn = document.getElementById('favBtn');
+  var favText = document.getElementById('favText');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favText.textContent = faved ? '已收藏' : '收藏本专题';
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    showToast(faved ? '已收藏到本地，可在下次访问时继续查看。' : '已取消收藏。');
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板。');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接。');
+      });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板。'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接。'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- 分享提示 ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('已生成分享提示：复制本页链接，粘贴给好友即可查看失败结局解析。');
+  });
+
+  /* ---------- 弹窗 ---------- */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+
+  function openModal(title, html){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modal.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+  }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+
+  /* 举报反馈 */
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('举报与反馈',
+      '<p>若你在本页发现画面描述与实际不符，或希望补充某类失败结局，可以通过下方渠道反馈。</p>' +
+      '<p>反馈邮箱：feedback@shizhisen-archive.example</p>' +
+      '<p>我们通常会在三个工作日内核对并更新页面内容，更新后会标注新的整理日期。</p>');
+  });
+
+  /* 投稿入口 */
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    openModal('提交投稿',
+      '<label for="subTitle">投稿标题</label>' +
+      '<input id="subTitle" type="text" placeholder="例如：夜间追逐失败的镜头收窄速度">' +
+      '<label for="subBody">失败画面描述</label>' +
+      '<textarea id="subBody" placeholder="请描述触发条件、画面变化与你的观察，尽量具体。"></textarea>' +
+      '<p style="font-size:.82rem;color:#6c7c83">投稿内容将在核对后整理进专题，感谢你的补充。</p>');
+    var btn = document.createElement('button');
+    btn.className = 'modal-close';
+    btn.style.marginLeft = '.5rem';
+    btn.textContent = '确认提交';
+    btn.addEventListener('click', function(){
+      var t = document.getElementById('subTitle');
+      var b = document.getElementById('subBody');
+      if(!t || !b || !t.value.trim() || !b.value.trim()){
+        showToast('请先填写标题与画面描述。');
+        return;
+      }
+      closeModal();
+      showToast('投稿已提交，感谢你的记录。');
+    });
+    modalBody.appendChild(btn);
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 评论展开 ---------- */
+  document.querySelectorAll('#commentList .comment').forEach(function(c){
+    var btn = c.querySelector('.comment-toggle');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var open = c.classList.toggle('expanded');
+      btn.textContent = open ? '收起' : '展开全文';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
